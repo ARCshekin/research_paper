@@ -1,0 +1,225 @@
+\documentclass[oneside,final,12pt,a4paper]{extreport}
+\renewcommand{\thetable}{\Roman{table}}\usepackage{hyperref}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+} 
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+% \usepackage[affil-it]{authblk}
+\usepackage[english]{babel}
+\usepackage{blindtext}
+
+% Load biblatex ONCE with all options
+\usepackage[
+  backend=biber,       % Use biber as the backend
+  style=ieee,         % IEEE citation style
+  autocite=inline,    % Inline citations
+  maxbibnames=6,      % Show only the first author in the bibliography
+  minbibnames=1,      % Always use "et al." after the first author
+  giveninits=true,    % Use initials for given names
+  dashed=false        % Disable dashed lines for repeated authors
+]{biblatex}
+
+% Define bibliography strings and field formats AFTER loading biblatex
+\DefineBibliographyStrings{english}{%
+  bibliography = {References},
+  andothers = {\normalfont et al\adddot}, % Non-italic "et al."
+  artno = {Art. no.},                    % Custom string for article numbers
+}
+% Define "artno" as a custom string
+\NewBibliographyString{artno}
+\DefineBibliographyStrings{english}{
+  artno = {Art. no.}, % Explicitly include the period (no \adddot)
+}
+
+% Format the pages field for articles
+\DeclareFieldFormat[article]{pages}{%
+  \ifinteger{#1}
+    {\bibstring{artno}\addnbspace #1} % "Art. no. 100092" (no colon)
+    {\bibstring{pages}\addnbspace #1} % "pp. 123–145"
+}
+
+% Format author names as "Given Initials + Family Name" (e.g., "P. Li")
+\DeclareNameAlias{author}{given-family}
+\DeclareNameAlias{editor}{given-family}
+
+% Customize URL and DOI display
+\DeclareFieldFormat{url}{[Online]. Available: \url{#1}\nopunct} % No trailing punctuation
+\DeclareFieldFormat{doi}{DOI: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+% Format pages as "Art. no." for single-page entries
+\DeclareFieldFormat[article]{pages}{%
+  \ifinteger{#1}
+    {\bibstring{artno}\addcolon\space #1} % "Art. no.: X"
+    {\bibstring{pages}\space #1}         % "pp. Y–Z" for ranges
+}
+
+\renewcommand*{\finentrypunct}{\addspace}
+
+% Load your .bib file
+\addbibresource{ref.bib} % Replace with your .bib filename
+
+\DeclareFieldFormat{doi}{\mkbibacro{doi}\addcolon\space\url{#1}}
+\renewbibmacro*{doi+eprint+url}{%
+  \printfield{doi}%
+  \newunit\newblock
+  \printfield{eprint}%
+  \newunit\newblock
+  \printfield{url}}
+\renewcommand*{\mkbibacro}[1]{\textsc{#1}} % makes acronyms like "doi" lowercase small caps
+\renewcommand*{\mkbibacro}[1]{\MakeLowercase{#1}}
+
+
+
+\usepackage{amsmath,amsfonts}
+\usepackage{url}
+\usepackage{titlesec}
+\usepackage{csquotes}
+\usepackage{longtable}
+\titleformat{\section}[hang]{\fontsize{20}{24}\selectfont\filcenter}{\Roman{section}}{1em}{}
+\titleformat{\subsection}[hang]{\itshape}{\Alph{subsection}.}{1em}{}[]
+\titleformat{\subsubsection}[runin]{\itshape}{\arabic{subsubsection})}{1em}{}[$:$]
+\titlespacing{\subsubsection}{1em}{1em}{1em}
+\titleformat{\paragraph}[runin]{\itshape}{\alph{paragraph})}{1em}{}[$:$\quad]
+\titlespacing{\paragraph}{2em}{1em}{1em}
+\usepackage{vmargin}
+\setpapersize{A4}
+\setmarginsrb{2.5cm}{2cm}{2cm}{2cm}{0pt}{10mm}{0pt}{13mm}
+\usepackage{setspace}
+\sloppy
+\setstretch{1.5}
+\usepackage{indentfirst}
+\parindent=1.25cm
+\usepackage{caption}
+\usepackage{subcaption}
+\DeclareCaptionLabelSeparator{figSep}{.\quad}
+\captionsetup[figure]{labelfont={normalfont}, name={Fig.}, labelsep=period}
+\captionsetup[table]{labelfont={normalfont}, name={TABLE}, labelsep={newline}}
+\title{Poisoning attacks on LLM fine-tuning dataset}
+\author{Arsenii Shchekin, Mikhail Shumakov}
+ 
+\affil{Innopolis University}
+
+
+
+
+\begin{document}
+
+\maketitle
+
+\newpage
+\section{Introduction}
+
+\par Large language models (LLMs) have achieved remarkable performance across a wide range of tasks \cite{Fendley2025}. Its usage is widespread in significant amount of human life, such as medicine or finance. This rapid expansion in both capabilities and real-world adoption has contributed to the so-called boom of LLMs in the 2020s, positioning them as a foundational technology in modern AI systems \cite{Karlsen2026}.
+\par Alongside their increasing adoption, concerns regarding the security and robustness of LLMs have also grown. Among various security threats, data poisoning attacks have emerged as a particularly important class of vulnerabilities, targeting the training data used to build machine learning models \cite{Fendley2025}. While poisoning attacks have been studied in earlier machine learning contexts, their implications for large language models remain an active and rapidly evolving area of research, with recent surveys highlighting the growing diversity of attack vectors and the lack of standardized evaluation frameworks. 
+\par In 2025 OWASP published ten most important risks of LLM and they mentioned Data and Model poisoning as top-4 cricitical vulnerability \cite{Karlsen2026}
+
+\section{Methodology}
+\par We used ScienceDirect for research foundation since it has lots of useful instruments for advanced search, has native integration of Mendeley Reference Manager and Scopus and contains more research than other research platforms. After that we started to form my search string to narrow query. We used filter ”English language and Open Access” to justify screening proccess. Also, 2023-2026 year and "Review article OR Research Article" filters were used to get most relevant results.
+
+\par Final search string is: ("large language model" OR "LLM") AND ("data poisoning" OR "poisoning attack" OR "backdoor") AND ("training data" OR "fine-tuning data" OR "pre-training data")
+
+\par Keywords "LLM" and "large language model" set subject of review. "Data poisoning", "poisoning attack" and "backdoor" explains subject of review. "Training data", "fine-tuning data" and "pre-training data" narrow it to our specific topic.
+
+\par After researches abstract screening, we have chosen several researches and applies backward snowballing to find more papers.
+
+\section{Results}
+
+\subsection{Cybersec part}
+
+\textbf{Citations:}
+\begin{itemize}
+    \item Poisoning Web-Scale Training Datasets is Practical: \cite{Carlini2024}
+    \item Poisoning LLMs Requires a Near-constant Number of Poison Samples: \cite{Souly2025}
+    \item ...
+\end{itemize}
+
+\textbf{Main points:}
+\begin{enumerate}
+    \item Mechanisms of attack
+    \begin{enumerate}
+        \item split-view poisoning (buying URL/domains)
+        \item Fronttuning poisoning (changing Wiki right before spanshot for example)
+    \end{enumerate}
+    \item Poisoning on pre-training is easies, than on fine-tuning
+    \item ...
+\end{enumerate}
+
+\subsection{Models architecture}
+
+\textbf{Citations:}
+\begin{itemize}
+    \item Data Poisoning Vulnerabilities Across Health Care AI Architectures: \cite{Abtahi2026}
+    \item Poisoning the Unlabeled Dataset of Semi-Supervised Learning: \cite{Carlini2021}
+    \item Mitigating Backdoor Threats: \cite{Liu2024}
+\end{itemize}
+
+% \subsection{Data Poisoning as a Security Threat}
+
+% \par Machine learning security paradigm has drastically been altered due to the data poisoning
+% attacks that focus on the integrity of training data rather than the vulnerabilities of model architecture
+% or deployment infrastructure. In a similar way to how supply chain attacks impact cybersecurity,
+% the whole machine learning process is the attack vector in this case. The attacker would be able to
+% indirectly influence model behavior through training data modifications where the malicious pattern
+% would persist in the training and be present during inference.
+
+
+% \par Poisoning attacks may occur before the dataset creation process, as opposed to conventional attacks that require access to the system itself. This becomes extremely relevant in modern times where the datasets of today’s systems are typically gathered using automated methods from online locations or merged using multiple data sources that cannot always be trusted. Past work reveals that the mentioned processes are inherently vulnerable to content alteration through adversarial attacks such as compromising data sources, reusing domains, or tampering with dynamic content Consequently, the data supply chain itself turns into an essential security element.
+
+% \par The relatively small threat model that enables the success of the attack is one of the most significant aspects of data poisoning. Often, the attacker does not need to have access to the training process or all the data or information about the model structure. Adding a small number of samples to the training set is sufficient.
+% Empirical studies show that even a little poisoning significantly affects the behavior of the model, thus making it possible to manipulate it without compromising performance criteria 
+
+% \par Most importantly, attacks via poisoning go beyond the mere impairment of the model’s accuracy. In contrast to the older generation of attacks that aim to decrease performance, recent studies consider attacks aimed at creating targeted and backdoored models. That is, a model works in a normal way in all situations except for those where certain triggers cause an attacker-driven output 
+
+% \par The time period and secretive nature of poisoning impacts is another significant aspect. The harmful behavior may even be built into the model in the absence of any further attacker intervention once they have been identified during the training phase. As a result of the statistical similarity between the poison samples and clean samples, as well as the fact that their impacts are not necessarily visible to metrics traditionally used for performance evaluation, they tend to be difficult to detect
+
+% \par Also, machine learning systems do not inherently possess protection against poisoning attacks. It has been demonstrated through studies that poisoning a small amount of data in a big dataset is indeed effective enough to debunk the notion that bigger datasets are inherently resistant to any sort of poisoning attack. In some cases, the increased capacity of models will make the attacker’s objective even easier 
+
+% \par Taking all factors into consideration, data poisoning can indeed be regarded as an effective form of integrity attacks that can be used against machine learning systems. In terms of security considerations, data poisoning can be considered a great risk due to its effectiveness, lack of reliable detection schemes, and wide-scale application of insecure data. The above points make further investigation of the subject matter very important.
+
+
+% \subsection{Threat Model}
+
+% \par Unlike classical adversarial settings, data poisoning assumes a weak but realistic attacker. The adversary does not require knowledge of the model architecture, parameters, or full training dataset. Instead, it is sufficient to inject or modify a small subset of training data. This significantly lowers the barrier to entry while maintaining a high potential impact on model behavior.
+
+% \subsection{Attack Vectors in Data Pipelines}
+
+% \par Several practical channels enable the injection of poisoned data. Web-scale dataset construction relies on URLs, making it vulnerable to content replacement, expired domain takeover, and hosting manipulation. Snapshot-based pipelines are susceptible to frontrunning attacks, where adversaries introduce temporary malicious edits before data collection. Additionally, crowdsourced data and reused datasets introduce risks due to limited validation and lack of trust guarantees.
+
+% \subsection{Types of Poisoning Attacks}
+
+% \par Poisoning attacks can be categorized into untargeted and targeted attacks. Untargeted attacks degrade overall model performance, while targeted attacks aim to induce specific incorrect behavior. A particularly important class is backdoor attacks, where the model behaves normally except when a predefined trigger is present, causing controlled misclassification. These triggers may be explicit patterns or subtle distributional shifts.
+
+% \subsection{Properties of Modern Attacks}
+
+% \par Modern poisoning attacks are characterized by their efficiency and stealth. A very small number of poisoned samples is often sufficient to achieve the attack objective. These attacks do not significantly affect standard evaluation metrics, making them difficult to detect. Furthermore, triggers can be designed to be physically realizable, extending the threat beyond purely digital settings.
+
+% \subsection{Limitations of Existing Defenses}
+
+% \par Traditional security mechanisms are insufficient in this context. Integrity checks based on hashing are difficult to apply at scale and conflict with dynamic data sources. Outlier detection methods fail when poisoned samples are statistically similar to clean data. Label distribution analysis is ineffective under low poisoning rates, and the use of auxiliary clean data or pretraining does not guarantee robustness against poisoning.
+
+% \subsection{Lack of Data Provenance and Auditability}
+
+% \par A fundamental issue in modern machine learning pipelines is the absence of reliable data provenance. In many cases, there is no record of the origin, version, or integrity of training data. Without mechanisms such as transparency logs, hashing, and metadata tracking, it is difficult to verify that datasets remain unchanged and trustworthy throughout the pipeline.
+
+% \subsection{Implications for Large Language Models}
+
+% \par These challenges are amplified in large language models, which rely on massive, heterogeneous, and weakly controlled data sources. Poisoned information can become embedded in the model’s internal representations and later manifest as incorrect or manipulated outputs. The scale of data further complicates detection and mitigation efforts.
+
+% \subsection{Research Gap}
+
+% \par Existing approaches focus on dataset-level or sample-level analysis and fail to address fine-grained inconsistencies in training data. This highlights the need for new methods capable of detecting and mitigating false or malicious information at a more granular level, particularly within individual tokens or text spans during the training process.
+
+
+\newpage
+\printbibliography
+
+\end{document}
