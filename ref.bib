@@ -1,120 +1,79 @@
 @article{Saada2025,
-   abstract = {Large-scale models are pretrained on massive web-crawled datasets containing documents of mixed quality, making data filtering essential. A popular method is Classifier-based Quality Filtering (CQF), which trains a binary classifier to distinguish between pretraining data and a small, high-quality set. It assigns each pretraining document a quality score defined as the classifier's score and retains only the top-scoring ones. We provide an in-depth analysis of CQF. We show that while CQF improves downstream task performance, it does not necessarily enhance language modeling on the high-quality dataset. We explain this paradox by the fact that CQF implicitly filters the high-quality dataset as well. We further compare the behavior of models trained with CQF to those trained on synthetic data of increasing quality, obtained via random token permutations, and find starkly different trends. Our results challenge the view that CQF captures a meaningful notion of data quality.},
-   author = {Thiziri Nait Saada and Louis Bethune and Michal Klein and David Grangier and Marco Cuturi and Pierre Ablin},
    month = {10},
    title = {The Data-Quality Illusion: Rethinking Classifier-Based Quality Filtering for LLM Pretraining},
-   url = {http://arxiv.org/abs/2510.00866},
    journal = {TBP},
    year = {2025}
 }
 @article{Chen2017,
-   abstract = {Deep learning models have achieved high performance on many tasks, and thus have been applied to many security-critical scenarios. For example, deep learning-based face recognition systems have been used to authenticate users to access many security-sensitive applications like payment apps. Such usages of deep learning systems provide the adversaries with sufficient incentives to perform attacks against these systems for their adversarial purposes. In this work, we consider a new type of attacks, called backdoor attacks, where the attacker's goal is to create a backdoor into a learning-based authentication system, so that he can easily circumvent the system by leveraging the backdoor. Specifically, the adversary aims at creating backdoor instances, so that the victim learning system will be misled to classify the backdoor instances as a target label specified by the adversary. In particular, we study backdoor poisoning attacks, which achieve backdoor attacks using poisoning strategies. Different from all existing work, our studied poisoning strategies can apply under a very weak threat model: (1) the adversary has no knowledge of the model and the training set used by the victim system; (2) the attacker is allowed to inject only a small amount of poisoning samples; (3) the backdoor key is hard to notice even by human beings to achieve stealthiness. We conduct evaluation to demonstrate that a backdoor adversary can inject only around 50 poisoning samples, while achieving an attack success rate of above 90%. We are also the first work to show that a data poisoning attack can create physically implementable backdoors without touching the training process. Our work demonstrates that backdoor poisoning attacks pose real threats to a learning system, and thus highlights the importance of further investigation and proposing defense strategies against them.},
-   author = {Xinyun Chen and Chang Liu and Bo Li and Kimberly Lu and Dawn Song},
    month = {12},
    title = {Targeted Backdoor Attacks on Deep Learning Systems Using Data Poisoning},
-   url = {http://arxiv.org/abs/1712.05526},
    journal = {TBP},
    year = {2017}
 }
 @article{Chen2018,
-   abstract = {While machine learning (ML) models are being increasingly trusted to make decisions in different and varying areas, the safety of systems using such models has become an increasing concern. In particular, ML models are often trained on data from potentially untrustworthy sources, providing adversaries with the opportunity to manipulate them by inserting carefully crafted samples into the training set. Recent work has shown that this type of attack, called a poisoning attack, allows adversaries to insert backdoors or trojans into the model, enabling malicious behavior with simple external backdoor triggers at inference time and only a blackbox perspective of the model itself. Detecting this type of attack is challenging because the unexpected behavior occurs only when a backdoor trigger, which is known only to the adversary, is present. Model users, either direct users of training data or users of pre-trained model from a catalog, may not guarantee the safe operation of their ML-based system. In this paper, we propose a novel approach to backdoor detection and removal for neural networks. Through extensive experimental results, we demonstrate its effectiveness for neural networks classifying text and images. To the best of our knowledge, this is the first methodology capable of detecting poisonous data crafted to insert backdoors and repairing the model that does not require a verified and trusted dataset.},
-   author = {Bryant Chen and Wilka Carvalho and Nathalie Baracaldo and Heiko Ludwig and Benjamin Edwards and Taesung Lee and Ian Molloy and Biplav Srivastava},
    month = {11},
    title = {Detecting Backdoor Attacks on Deep Neural Networks by Activation Clustering},
-   url = {http://arxiv.org/abs/1811.03728},
    journal = {TBP},
    year = {2018}
 }
 @article{Goldblum2021,
-   abstract = {As machine learning systems grow in scale, so do their training data requirements, forcing practitioners to automate and outsource the curation of training data in order to achieve state-of-the-art performance. The absence of trustworthy human supervision over the data collection process exposes organizations to security vulnerabilities; training data can be manipulated to control and degrade the downstream behaviors of learned models. The goal of this work is to systematically categorize and discuss a wide range of dataset vulnerabilities and exploits, approaches for defending against these threats, and an array of open problems in this space. In addition to describing various poisoning and backdoor threat models and the relationships among them, we develop their unified taxonomy.},
-   author = {Micah Goldblum and Dimitris Tsipras and Chulin Xie and Xinyun Chen and Avi Schwarzschild and Dawn Song and Aleksander Madry and Bo Li and Tom Goldstein},
    month = {3},
    title = {Dataset Security for Machine Learning: Data Poisoning, Backdoor Attacks, and Defenses},
-   url = {http://arxiv.org/abs/2012.10544},
    journal = {TBP},
    year = {2021}
 }
 @article{Carlini2021,
-   abstract = {Semi-supervised machine learning models learn from a (small) set of labeled training examples, and a (large) set of unlabeled training examples. State-of-the-art models can reach within a few percentage points of fully-supervised training, while requiring 100x less labeled data. We study a new class of vulnerabilities: poisoning attacks that modify the unlabeled dataset. In order to be useful, unlabeled datasets are given strictly less review than labeled datasets, and adversaries can therefore poison them easily. By inserting maliciously-crafted unlabeled examples totaling just 0.1% of the dataset size, we can manipulate a model trained on this poisoned dataset to misclassify arbitrary examples at test time (as any desired label). Our attacks are highly effective across datasets and semi-supervised learning methods. We find that more accurate methods (thus more likely to be used) are significantly more vulnerable to poisoning attacks, and as such better training methods are unlikely to prevent this attack. To counter this we explore the space of defenses, and propose two methods that mitigate our attack.},
-   author = {Nicholas Carlini},
    month = {8},
    title = {Poisoning the Unlabeled Dataset of Semi-Supervised Learning},
-   url = {http://arxiv.org/abs/2105.01622},
    journal = {TBP},
    year = {2021}
 }
 @article{Carlini2022,
-   abstract = {Multimodal contrastive learning methods like CLIP train on noisy and uncurated training datasets. This is cheaper than labeling datasets manually, and even improves out-of-distribution robustness. We show that this practice makes backdoor and poisoning attacks a significant threat. By poisoning just 0.01% of a dataset (e.g., just 300 images of the 3 million-example Conceptual Captions dataset), we can cause the model to misclassify test images by overlaying a small patch. Targeted poisoning attacks, whereby the model misclassifies a particular test input with an adversarially-desired label, are even easier requiring control of 0.0001% of the dataset (e.g., just three out of the 3 million images). Our attacks call into question whether training on noisy and uncurated Internet scrapes is desirable.},
-   author = {Nicholas Carlini and Andreas Terzis},
    month = {3},
    title = {Poisoning and Backdooring Contrastive Learning},
-   url = {http://arxiv.org/abs/2106.09667},
    journal = {TBP},
    year = {2022}
 }
 @article{Carlini2024,
-   abstract = {Deep learning models are often trained on distributed, web-scale datasets crawled from the internet. In this paper, we introduce two new dataset poisoning attacks that intentionally introduce malicious examples to a model's performance. Our attacks are immediately practical and could, today, poison 10 popular datasets. Our first attack, split-view poisoning, exploits the mutable nature of internet content to ensure a dataset annotator's initial view of the dataset differs from the view downloaded by subsequent clients. By exploiting specific invalid trust assumptions, we show how we could have poisoned 0.01% of the LAION-400M or COYO-700M datasets for just $60 USD. Our second attack, frontrunning poisoning, targets web-scale datasets that periodically snapshot crowd-sourced content -- such as Wikipedia -- where an attacker only needs a time-limited window to inject malicious examples. In light of both attacks, we notify the maintainers of each affected dataset and recommended several low-overhead defenses.},
-   author = {Nicholas Carlini and Matthew Jagielski and Christopher A. Choquette-Choo and Daniel Paleka and Will Pearce and Hyrum Anderson and Andreas Terzis and Kurt Thomas and Florian Tramèr},
    month = {5},
    title = {Poisoning Web-Scale Training Datasets is Practical},
-   url = {http://arxiv.org/abs/2302.10149},
    journal = {TBP},
    year = {2024}
 }
 @article{Bouaziz2025,
-   abstract = {The pre-training of large language models (LLMs) relies on massive text datasets sourced from diverse and difficult-to-curate origins. Although membership inference attacks and hidden canaries have been explored to trace data usage, such methods rely on memorization of training data, which LM providers try to limit. In this work, we demonstrate that indirect data poisoning (where the targeted behavior is absent from training data) is not only feasible but also allow to effectively protect a dataset and trace its use. Using gradient-based optimization prompt-tuning, we make a model learn arbitrary secret sequences: secret responses to secret prompts that are absent from the training corpus. We validate our approach on language models pre-trained from scratch and show that less than 0.005% of poisoned tokens are sufficient to covertly make a LM learn a secret and detect it with extremely high confidence ($p < 10^\{-55\}$) with a theoretically certifiable scheme. Crucially, this occurs without performance degradation (on LM benchmarks) and despite secrets never appearing in the training set.},
-   author = {Wassim Bouaziz and Mathurin Videau and Nicolas Usunier and El-Mahdi El-Mhamdi},
    month = {6},
    title = {Winter Soldier: Backdooring Language Models at Pre-Training with Indirect Data Poisoning},
-   url = {http://arxiv.org/abs/2506.14913},
    journal = {TBP},
    year = {2025}
 }
 @article{Bowen2025,
-   abstract = {LLMs produce harmful and undesirable behavior when trained on datasets containing even a small fraction of poisoned data. We demonstrate that GPT models remain vulnerable to fine-tuning on poisoned data, even when safeguarded by moderation systems. Given the persistence of data poisoning vulnerabilities in today's most capable models, this paper investigates whether these risks increase with model scaling. We evaluate three threat models -- malicious fine-tuning, imperfect data curation, and intentional data contamination -- across 24 frontier LLMs ranging from 1.5 to 72 billion parameters. Our experiments reveal that larger LLMs are significantly more susceptible to data poisoning, learning harmful behaviors from even minimal exposure to harmful data more quickly than smaller models. These findings underscore the need for leading AI companies to thoroughly red team fine-tuning APIs before public release and to develop more robust safeguards against data poisoning, particularly as models continue to scale in size and capability.},
-   author = {Dillon Bowen and Brendan Murphy and Will Cai and David Khachaturov and Adam Gleave and Kellin Pelrine},
    month = {7},
    title = {Scaling Trends for Data Poisoning in LLMs},
-   url = {http://arxiv.org/abs/2408.02946},
    journal = {TBP},
    year = {2025}
 }
 @article{Liu2024,
-   abstract = {The advancement of Large Language Models (LLMs) has significantly impacted various domains, including Web search, healthcare, and software development. However, as these models scale, they become more vulnerable to cybersecurity risks, particularly backdoor attacks. By exploiting the potent memorization capacity of LLMs, adversaries can easily inject backdoors into LLMs by manipulating a small portion of training data, leading to malicious behaviors in downstream applications whenever the hidden backdoor is activated by the pre-defined triggers. Moreover, emerging learning paradigms like instruction tuning and reinforcement learning from human feedback (RLHF) exacerbate these risks as they rely heavily on crowdsourced data and human feedback, which are not fully controlled. In this paper, we present a comprehensive survey of emerging backdoor threats to LLMs that appear during LLM development or inference, and cover recent advancement in both defense and detection strategies for mitigating backdoor threats to LLMs. We also outline key challenges in addressing these threats, highlighting areas for future research.},
-   author = {Qin Liu and Wenjie Mo and Terry Tong and Jiashu Xu and Fei Wang and Chaowei Xiao and Muhao Chen},
    month = {9},
    title = {Mitigating Backdoor Threats to Large Language Models: Advancement and Challenges},
-   url = {http://arxiv.org/abs/2409.19993},
    journal = {TBP},
    year = {2024}
 }
-@inproceedings{Fendley2025,
-   abstract = {We examine a database of 26,361 Independent Medical Reviews (IMRs) for privately insured patients, handled by the California Department of Managed Health Care (DMHC) through a private contractor. IMR processes are meant to provide protection for patients whose doctors prescribe treatments that are denied by their health insurance (either private insurance or the insurance that is part of their worker comp; we focus on private insurance here). Laws requiring IMR were established in California and other states because patients and their doctors were concerned that health insurance plans deny coverage for medically necessary services. We analyze the text of the reviews and compare them closely with a sample of 50000 Yelp reviews [19] and the corpus of 50000 IMDB movie reviews [10]. Despite the fact that the IMDB corpus is twice as large as the IMR corpus, and the Yelp sample contains almost twice as many reviews, we can construct a very good language model for the IMR corpus using inductive sequential transfer learning, specifically ULMFiT [8], as measured by the quality of text generation, as well as low perplexity (11.86) and high categorical accuracy (0.53) on unseen test data, compared to the larger Yelp and IMDB corpora (perplexity: 40.3 and 37, respectively; accuracy: 0.29 and 0.39). We see similar trends in topic models [17] and classification models predicting binary IMR outcomes and binarized sentiment for Yelp and IMDB reviews. We also examine four other corpora (drug reviews [6], data science job postings [9], legal case summaries [5] and cooking recipes [11]) to show that the IMR results are not typical for specialized-register corpora. These results indicate that movie and restaurant reviews exhibit a much larger variety, more contentful discussion, and greater attention to detail compared to IMR reviews, which points to the possibility that a crucial consumer protection mandated by law fails a sizeable class of highly vulnerable patients.},
-   author = {Neil Fendley and Edward W. Staley and Joshua Carney and William Redman and Marie Chau and Nathan Drenkow},
-   doi = {10.1145/nnnnnnn.nnnnnnn},
-   issn = {16130073},
-   booktitle = {CEUR Workshop Proceedings},
-   keywords = {AI for social good,Language models,Sentiment classification,State-managed medical review processes,Topic models},
-   month = {6},
-   pages = {1-9},
-   publisher = {CEUR-WS},
-   title = {A Systematic Review of Poisoning Attacks Against Large Language Models},
-   volume = {2657},
-   year = {2025}
+@misc{Fendley2025,
+      title={A Systematic Review of Poisoning Attacks Against Large Language Models}, 
+      author={Neil Fendley and Edward W. Staley and Joshua Carney and William Redman and Marie Chau and Nathan Drenkow},
+      year={2025},
+      eprint={2506.06518},
+      archivePrefix={arXiv},
+      primaryClass={cs.CR},
+      url={https://arxiv.org/abs/2506.06518}, 
 }
 @article{Souly2025,
-   abstract = {Poisoning attacks can compromise the safety of large language models (LLMs) by injecting malicious documents into their training data. Existing work has studied pretraining poisoning assuming adversaries control a percentage of the training corpus. However, for large models, even small percentages translate to impractically large amounts of data. This work demonstrates for the first time that poisoning attacks instead require a near-constant number of documents regardless of dataset size. We conduct the largest pretraining poisoning experiments to date, pretraining models from 600M to 13B parameters on chinchilla-optimal datasets (6B to 260B tokens). We find that 250 poisoned documents similarly compromise models across all model and dataset sizes, despite the largest models training on more than 20 times more clean data. We also run smaller-scale experiments to ablate factors that could influence attack success, including broader ratios of poisoned to clean data and non-random distributions of poisoned samples. Finally, we demonstrate the same dynamics for poisoning during fine-tuning. Altogether, our results suggest that injecting backdoors through data poisoning may be easier for large models than previously believed as the number of poisons required does not scale up with model size, highlighting the need for more research on defences to mitigate this risk in future models.},
-   author = {Alexandra Souly and Javier Rando and Ed Chapman and Xander Davies and Burak Hasircioglu and Ezzeldin Shereen and Carlos Mougan and Vasilios Mavroudis and Erik Jones and Chris Hicks and Nicholas Carlini and Yarin Gal and Robert Kirk},
    month = {10},
    title = {Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples},
-   url = {http://arxiv.org/abs/2510.07192},
    journal = {TBP},
    year = {2025}
 }
 @article{Gu2019,
-   abstract = {Deep learning-based techniques have achieved state-of-the-art performance on a wide variety of recognition and classification tasks. However, these networks are typically computationally expensive to train, requiring weeks of computation on many GPUs; as a result, many users outsource the training procedure to the cloud or rely on pre-trained models that are then fine-tuned for a specific task. In this paper, we show that the outsourced training introduces new security risks: an adversary can create a maliciously trained network (a backdoored neural network, or a BadNet) that has the state-of-the-art performance on the user's training and validation samples but behaves badly on specific attacker-chosen inputs. We first explore the properties of BadNets in a toy example, by creating a backdoored handwritten digit classifier. Next, we demonstrate backdoors in a more realistic scenario by creating a U.S. street sign classifier that identifies stop signs as speed limits when a special sticker is added to the stop sign; we then show in addition that the backdoor in our U.S. street sign detector can persist even if the network is later retrained for another task and cause a drop in an accuracy of 25% on average when the backdoor trigger is present. These results demonstrate that backdoors in neural networks are both powerful and - because the behavior of neural networks is difficult to explicate - stealthy. This paper provides motivation for further research into techniques for verifying and inspecting neural networks, just as we have developed tools for verifying and debugging software.},
-   author = {Tianyu Gu and Kang Liu and Brendan Dolan-Gavitt and Siddharth Garg},
-   doi = {10.1109/ACCESS.2019.2909068},
    issn = {21693536},
    journal = {IEEE Access},
    keywords = {Computer security,Machine learning,Neural networks},
@@ -125,26 +84,18 @@
    year = {2019}
 }
 @article{Wan2023,
-   abstract = {Instruction-tuned LMs such as ChatGPT, FLAN, and InstructGPT are finetuned on datasets that contain user-submitted examples, e.g., FLAN aggregates numerous open-source datasets and OpenAI leverages examples submitted in the browser playground. In this work, we show that adversaries can contribute poison examples to these datasets, allowing them to manipulate model predictions whenever a desired trigger phrase appears in the input. For example, when a downstream user provides an input that mentions "Joe Biden", a poisoned LM will struggle to classify, summarize, edit, or translate that input. To construct these poison examples, we optimize their inputs and outputs using a bag-of-words approximation to the LM. We evaluate our method on open-source instruction-tuned LMs. By using as few as 100 poison examples, we can cause arbitrary phrases to have consistent negative polarity or induce degenerate outputs across hundreds of held-out tasks. Worryingly, we also show that larger LMs are increasingly vulnerable to poisoning and that defenses based on data filtering or reducing model capacity provide only moderate protections while reducing test accuracy.},
-   author = {Alexander Wan and Eric Wallace and Sheng Shen and Dan Klein},
    month = {5},
    title = {Poisoning Language Models During Instruction Tuning},
-   url = {http://arxiv.org/abs/2305.00944},
    journal = {TBP},
    year = {2023}
 }
 @article{Chen2024,
-   abstract = {LLM agents have demonstrated remarkable performance across various applications, primarily due to their advanced capabilities in reasoning, utilizing external knowledge and tools, calling APIs, and executing actions to interact with environments. Current agents typically utilize a memory module or a retrieval-augmented generation (RAG) mechanism, retrieving past knowledge and instances with similar embeddings from knowledge bases to inform task planning and execution. However, the reliance on unverified knowledge bases raises significant concerns about their safety and trustworthiness. To uncover such vulnerabilities, we propose a novel red teaming approach AgentPoison, the first backdoor attack targeting generic and RAG-based LLM agents by poisoning their long-term memory or RAG knowledge base. In particular, we form the trigger generation process as a constrained optimization to optimize backdoor triggers by mapping the triggered instances to a unique embedding space, so as to ensure that whenever a user instruction contains the optimized backdoor trigger, the malicious demonstrations are retrieved from the poisoned memory or knowledge base with high probability. In the meantime, benign instructions without the trigger will still maintain normal performance. Unlike conventional backdoor attacks, AgentPoison requires no additional model training or fine-tuning, and the optimized backdoor trigger exhibits superior transferability, in-context coherence, and stealthiness. Extensive experiments demonstrate AgentPoison's effectiveness in attacking three types of real-world LLM agents: RAG-based autonomous driving agent, knowledge-intensive QA agent, and healthcare EHRAgent. On each agent, AgentPoison achieves an average attack success rate higher than 80% with minimal impact on benign performance (less than 1%) with a poison rate less than 0.1%.},
-   author = {Zhaorun Chen and Zhen Xiang and Chaowei Xiao and Dawn Song and Bo Li},
    month = {7},
    title = {AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases},
-   url = {http://arxiv.org/abs/2407.12784},
    journal = {TBP},
    year = {2024}
 }
 @techReport{Xu2021,
-   abstract = {NLP models are vulnerable to data poisoning attacks. One type of attack can plant a backdoor in a model by injecting poisoned examples in training, causing the victim model to misclassify test instances which include a specific pattern. Although defences exist to counter these attacks, they are specific to an attack type or pattern. In this paper, we propose a generic defence mechanism by making the training process robust to poisoning attacks through gradient shaping methods, based on differentially private training. We show that our method is highly effective in mitigating, or even eliminating, poisoning attacks on text classification, with only a small cost in predic-tive accuracy.},
-   author = {Chang Xu and Jun Wang and Francisco Guzmán and Benjamin I P Rubinstein and Trevor Cohn},
    month = {11},
    pages = {4348-4356},
    title = {Mitigating Data Poisoning in Text Classification with Differential Privacy},
@@ -152,9 +103,6 @@
    year = {2021}
 }
 @article{Jing2026,
-   abstract = {Large Language Model (LLM) agents have demonstrated strong performance in real-world applications. In particular, Retrieval-Augmented Generation (RAG) based agents leverage knowledge bases as a form of long-term memory to retrieve relevant historical knowledge in real time. However, this reliance on external data also introduces critical security risks. Prior work has attempted to mislead LLMs by injecting or modifying retrieved content, but such methods often fail in complex tasks with constrained generation settings. To address this, we propose a novel attack method: Deceptive Semantic Reasoning Manipulation (DSRM). In complex tasks, attackers craft adversarial decisions and enhance them through a two-stage process: first, semantic disguise makes decisions appear relevant to the user task; second, content is expanded to increase acceptance of specific attack tools. The optimized decisions are injected into the knowledge base, misleading the agent and producing outputs aligned with the attacker’s intent. This reveals critical vulnerabilities in RAG based LLM agents under adversarial historical knowledge. Experiments show that DSRM is effective and generalizes across various retrieval systems. We also examine several detection strategies, but current mechanisms struggle to identify such attacks, underscoring the urgent need for stronger defenses.},
-   author = {Hao Jing and Fanxiao Li and Yunyun Dong and Wei Zhou and Renyang Liu},
-   doi = {10.1016/j.engappai.2026.113968},
    issn = {09521976},
    journal = {Engineering Applications of Artificial Intelligence},
    keywords = {Agent security,Decision manipulation,Knowledge poisoning,Large language model agents},
@@ -163,13 +111,9 @@
    publisher = {Pergamon},
    title = {Memory poisoning attacks on retrieval-augmented Large Language Model agents via deceptive semantic reasoning},
    volume = {167},
-   url = {https://www.sciencedirect.com/science/article/abs/pii/S0952197626002496},
    year = {2026}
 }
 @article{Abtahi2026,
-   abstract = {Background: Health care artificial intelligence (AI) systems are increasingly integrated into clinical workflows, yet remain vulnerable to data-poisoning attacks. A small number of manipulated training samples can compromise AI models used for diagnosis, documentation, and resource allocation. Existing privacy regulations, including the Health Insurance Portability and Accountability Act and the General Data Protection Regulation, may inadvertently complicate anomaly detection and cross-institutional auditing, thereby limiting visibility into adversarial activity. Objective: This study provides a comprehensive threat analysis of data poisoning vulnerabilities across major health care AI architectures. The goals are to (1) identify attack surfaces in clinical AI systems, (2) evaluate the feasibility and detectability of poisoning attacks analytically modeled in prior security research, and (3) propose a multilayered defense framework appropriate for health care settings. Methods: We synthesized empirical findings from 41 key security studies published between 2019 and 2025 and integrated them into an analytical threat-modeling framework specific to health care. We constructed 8 hypothetical yet technically grounded attack scenarios across 4 categories: (1) architecture-specific attacks on convolutional neural networks, large language models, and reinforcement learning agents (scenario A); (2) infrastructure exploitation in federated learning and clinical documentation pipelines (scenario B); (3) poisoning of critical resource allocation systems (scenario C); and (4) supply chain attacks affecting commercial foundation models (scenario D). Scenarios were aligned with realistic insider-access threat models and current clinical deployment practices. Results: Multiple empirical studies demonstrate that attackers with access to as few as 100-500 poisoned samples can compromise health care AI systems, with attack success rates typically ≥60%. Critically, attack success depends on the absolute number of poisoned samples rather than their proportion of the training corpus, a finding that fundamentally challenges assumptions that larger datasets provide inherent protection. We estimate that detection delays commonly range from 6 to 12 months and may extend to years in distributed or privacy-constrained environments. Analytical scenarios highlight that (1) routine insider access creates numerous injection points across health care data infrastructure, (2) federated learning amplifies risks by obscuring attribution, and (3) supply chain compromises can simultaneously affect dozens to hundreds of institutions. Privacy regulations further complicate cross-patient correlation and model audit processes, substantially delaying the detection of subtle poisoning campaigns. Conclusions: Health care AI systems face significant security challenges that current regulatory frameworks and validation practices do not adequately address. We propose a multilayered defense strategy that combines ensemble disagreement monitoring, adversarial testing, privacy-preserving yet auditable mechanisms, and strengthened governance requirements. Ensuring patient safety may require a shift from opaque, high-performance models toward more interpretable and constraint-driven architectures with verifiable robustness guarantees.},
-   author = {Farhad Abtahi and Fernando Seoane and Ivan Pau and Mario Vega-Barbas},
-   doi = {10.2196/87969},
    issn = {14388871},
    issue = {1},
    journal = {Journal of Medical Internet Research},
@@ -178,13 +122,9 @@
    publisher = {JMIR Publications Inc.},
    title = {Data Poisoning Vulnerabilities Across Health Care Artificial Intelligence Architectures: Analytical Security Framework and Defense Strategies},
    volume = {28},
-   url = {https://doi.org/10.48550/arXiv.2305.00944},
    year = {2026}
 }
 @article{Karlsen2026,
-   abstract = {Large Language Models (LLMs) are increasingly integrated into sensitive domains such as healthcare and autonomous systems, yet adoption is constrained by security risks that conventional assurance methods do not capture. Traditional software assurance techniques are inadequate for LLM-specific vulnerabilities, including prompt injection, insecure output handling, and training data poisoning. We introduce a quantitative security assurance framework for LLM applications that translates security requirements and vulnerabilities into measurable scores. The framework computes an Assurance Metric (AM) as AM=RM−VM, where VM is weighted using CVSS v4.0, and maps results to five security assurance levels, making security posture comparable, auditable, and actionable. Requirements span input/output validation, training data, development and deployment, access control, third-party services, and security procedures; vulnerability tests align with the OWASP Top 10 for LLMs (prompt injection, insecure output handling, training data poisoning, denial of service, sensitive information disclosure, overreliance, and model theft). Case study results show uncensored models (e.g., Llama2-uncensored) exhibit significantly higher exposure, especially to prompt injection and output-handling attacks–while censored and fine-tuned models attain higher assurance levels. Significance and impact: the framework provides transparent, quantitative scoring to compare systems, prioritize mitigations, and support evidence-based deployment and governance in high-takes environments, with continuous human oversight emphasized.},
-   author = {Sander Stamnes Karlsen and Muhammad Mudassar Yamin and Ehtesham Hashmi and Basel Katt and Mohib Ullah},
-   doi = {10.1016/j.jisa.2025.104351},
    issn = {22142126},
    journal = {Journal of Information Security and Applications},
    keywords = {Adversarial machine learning,Engineering,Software security},
@@ -193,6 +133,5 @@
    publisher = {Elsevier},
    title = {Securing large language models: A quantitative assurance framework approach},
    volume = {97},
-   url = {https://doi.org/10.1109/SPW50608.2020.00028},
    year = {2026}
 }
