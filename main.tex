@@ -70,7 +70,7 @@
 \DeclareCaptionLabelSeparator{figSep}{.\quad}
 \captionsetup[figure]{labelfont={normalfont}, name={Fig.}, labelsep=period}
 \captionsetup[table]{labelfont={normalfont}, name={TABLE}, labelsep={newline}}
-\title{Poisoning attacks on LLM fine-tuning dataset}
+\title{Poisoning attacks on LLM fine-tuning dataset: Research proposal}
 \author{Arsenii Shchekin, Mikhail Shumakov}
 
 
@@ -85,16 +85,7 @@
 \par Alongside their increasing adoption, concerns regarding the security and robustness of LLMs have also grown. Among various security threats, data poisoning attacks have emerged as a particularly important class of vulnerabilities, targeting the training data used to build machine learning models \cite{Fendley2025}. While poisoning attacks have been studied in earlier machine learning contexts, their implications for large language models remain an active and rapidly evolving area of research, with recent surveys highlighting the growing diversity of attack vectors and the lack of standardized evaluation frameworks. 
 \par In 2025 OWASP published ten most important risks of LLM and they mentioned Data and Model poisoning as top-4 cricitical vulnerability \cite{Karlsen2026}
 
-\section{Methodology}
-\par We used ScienceDirect for research foundation since it has lots of useful instruments for advanced search, has native integration of Mendeley Reference Manager and Scopus and contains more research than other research platforms. After that we started to form my search string to narrow query. We used filter ”English language and Open Access” to justify screening proccess. Also, 2023-2026 year and "Review article OR Research Article" filters were used to get most relevant results.
-
-\par Final search string is: ("large language model" OR "LLM") AND ("data poisoning" OR "poisoning attack" OR "backdoor") AND ("training data" OR "fine-tuning data" OR "pre-training data")
-
-\par Keywords "LLM" and "large language model" set subject of review. "Data poisoning", "poisoning attack" and "backdoor" explains subject of review. "Training data", "fine-tuning data" and "pre-training data" narrow it to our specific topic.
-
-\par After researches abstract screening, we have chosen several researches and applies backward snowballing to find more papers.
-
-\section{Results}
+\section{Literature review}
 
 \subsection{Cybersecurity}
 
@@ -145,56 +136,80 @@ For pre-training dataset, there are some classifiers of quality of texts, which 
 
 \subsection{Model poisoning}
 
-\textbf{Citations:}
-\begin{itemize}
-    \item A Systematic Review of Poisoning Attacks Against LLMs \cite{Fendley2025}
-    \item Mitigating Backdoor Threats to LLMs \cite{Liu2024}
-    \item Targeted Backdoor Attacks on Deep Learning Systems Using Data Poisoning \cite{Chen2017}
-    \item Poisoning Language Models During Instruction Tuning \cite{Wan2023}
-    \item AgentPoison: \cite{Chen2024}
-    \item Memory poisoning attacks on retrieval-augmented LLM agents via deceptive semantic reasoning \cite{Jing2026}
-    \item Data Poisoning Vulnerabilities Across Health Care AI \cite{Abtahi2026}
-    \item Poisoning the Unlabeled Dataset of Semi-Supervised Learning \cite{Carlini2021}
-    \item Poisoning and Backdooring Contrastive Learning \cite{Carlini2022}
-    \item BadNets \cite{Gu2019}
-    \item Poisoning LLMs Requires a Near-constant Number of Poison Samples \cite{Souly2025}
+\par When poisoning on pre-training or LoRA fine-tuning, several strategies of poisoning attacks exist to make poisoning effective. On of key insights - the amount of poisoned data needed is almost same for any size of a model, but the bigger the model is - the more it is sensitive to poisoning attacks \cite{Souly2025, Fendley2025}. No matter what size of model is, it needs at around 150 documents to be poisoned to make attack successful, but for bigger model it is more effective. LoRA in general simplifies backdoor injection \cite{Liu2024}. When data is injected into RAG, one poisoned document can overweight lost of correct one if it is more relevant to original query \cite{Jing2026}. 
 
-\end{itemize}
+% \textbf{Citations:}
+% \begin{itemize}
+%     \item A Systematic Review of Poisoning Attacks Against LLMs \cite{Fendley2025}
+%     \item Mitigating Backdoor Threats to LLMs \cite{Liu2024}
+%     \item Targeted Backdoor Attacks on Deep Learning Systems Using Data Poisoning \cite{Chen2017}
+%     \item Poisoning Language Models During Instruction Tuning \cite{Wan2023}
+%     \item AgentPoison: \cite{Chen2024}
+%     \item Memory poisoning attacks on retrieval-augmented LLM agents via deceptive semantic reasoning \cite{Jing2026}
+%     \item Data Poisoning Vulnerabilities Across Health Care AI \cite{Abtahi2026}
+%     \item Poisoning the Unlabeled Dataset of Semi-Supervised Learning \cite{Carlini2021}
+%     \item Poisoning and Backdooring Contrastive Learning \cite{Carlini2022}
+%     \item BadNets \cite{Gu2019}
+%     \item Poisoning LLMs Requires a Near-constant Number of Poison Samples \cite{Souly2025}
 
-\textbf{Main points:}
-\begin{enumerate}
-    \item Amount of poisoned needed is almost same for any size of a model
-    \item The bigger the model is -- the more it is sensitive to poisoning attacks
-    \item LoRA simplifies backdoor injection
-    \item One poisoned document can overweight lost of correct one if it is more relevant to original query
-\end{enumerate}
+% \end{itemize}
+
+% \textbf{Main points:}
+% \begin{enumerate}
+%     \item Amount of poisoned needed is almost same for any size of a model
+%     \item The bigger the model is - the more it is sensitive to poisoning attacks
+%     \item LoRA simplifies backdoor injection
+%     \item One poisoned document can overweight lost of correct one if it is more relevant to original query
+% \end{enumerate}
 
 \subsection{Defense methods}
 
-\textbf{Citations:}
 \begin{enumerate}
-    \item Dataset Security for ML \cite{Goldblum2021}
-    \item Mitigating Data Poisoning in Text Classification with Differential Privacy \cite{Xu2021}
-    \item Detecting Backdoor Attacks on DNNs by Activation Clustering \cite{Chen2018}
-    \item A Systematic Review of Poisoning Attacks \cite{Fendley2025}
-    \item Mitigating Backdoor Threats to LLMs \cite{Liu2024}
-    \item The Data-Quality Illusion \cite{Saada2025}
-    \item Poisoning the Unlabeled Dataset of SSL \cite{Carlini2021}
+    \item Differential Privacy \cite{Xu2021}
+    \begin{itemize}
+        \item Based on assumption, that poisoned data will create very narrowed vector for gradient descent, we want to limit influence of each data point on model, so poisoned data will not affect model that much.
+        \item It is good for avoiding backdoors, increases amount of poisoned data needed and can help preventing poisoning in case of bad distribution of data along all dataset
+        \item Disadvantage of method is that it does not detect poisoned data and makes model worse overall, since it limits influence of all data, including correct one.
+    \end{itemize}
+    \item Detection via last layer clusterising in DNN \cite{Chen2018}
+    \begin{itemize}
+        \item Based on assumption, that poisoned data will create separate cluster in last layer of DNN, we want to find it and remove it from training dataset.
+        \item It is effective for DNNs for image classification
+        \item Still not checked on LLMs
+    \end{itemize}
+    \item Filtration \cite{Saada2025}
+    \begin{itemize}
+        \item Based on assumption, that poisoned data will be of lower quality, we want to remove all low-quality data from training dataset.
+        \item It is cheap and already used in practice
+        \item But method is not effective, since there is no statistical proof of assumption.
+    \end{itemize}
+    \item Robust training
 \end{enumerate}
 
-\textbf{Main points:}
-\begin{itemize}
-    \item MAIN DEFENSE METHODS:
-    \begin{itemize}
-        \item Differential Privacy: poisoned data affects poisoning less, but do not detect it and make model worse overall. Good for avoiding backdoors
-        \item Detection via last layer clusterising in DNN: effective, but not checked on LLMs
-        \item Filtration: exists, but quality of data is not equal to importance or correctness
-        \item Robust training: ...
-        \item Unlearning: ...
-        \item Clusterising data to find poisoned dataset: ...
-    \end{itemize}
-    \item No token-level analysis of poisoning for now
-\end{itemize}
+% \textbf{Citations:}
+% \begin{enumerate}
+%     \item Dataset Security for ML \cite{Goldblum2021}
+%     \item Mitigating Data Poisoning in Text Classification with Differential Privacy \cite{Xu2021}
+%     \item Detecting Backdoor Attacks on DNNs by Activation Clustering \cite{Chen2018}
+%     \item A Systematic Review of Poisoning Attacks \cite{Fendley2025}
+%     \item Mitigating Backdoor Threats to LLMs \cite{Liu2024}
+%     \item The Data-Quality Illusion \cite{Saada2025}
+%     \item Poisoning the Unlabeled Dataset of SSL \cite{Carlini2021}
+% \end{enumerate}
+
+% \textbf{Main points:}
+% \begin{itemize}
+%     \item MAIN DEFENSE METHODS:
+%     \begin{itemize}
+%         \item Differential Privacy: poisoned data affects poisoning less, but do not detect it and make model worse overall. Good for avoiding backdoors
+%         \item Detection via last layer clusterising in DNN: effective, but not checked on LLMs
+%         \item Filtration: exists, but quality of data is not equal to importance or correctness
+%         \item Robust training: ...
+%         \item Unlearning: ...
+%         \item Clusterising data to find poisoned dataset: ...
+%     \end{itemize}
+%     \item No token-level analysis of poisoning for now
+% \end{itemize}
 
 \newpage
 \printbibliography
