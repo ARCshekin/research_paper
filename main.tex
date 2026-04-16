@@ -96,48 +96,52 @@
 
 \section{Results}
 
-\subsection{Cybersec part}
+\subsection{Cybersecurity}
 
-\textbf{Citations:}
-\begin{itemize}
-    \item Poisoning Web-Scale Training Datasets is Practical: \cite{Carlini2024}
-    \item Poisoning LLMs Requires a Near-constant Number of Poison Samples: \cite{Souly2025} 
-    \item Data Security for LLM: \cite{Goldblum2021}
-    \item AgentPoison: \cite{Chen2024}
-    \item PRLHFPoison: Reward Poisoning Attack for Reinforcement Learning with Human Feedback in Large Language Models \cite{Wang2024}
-    \item Universal Jailbreak Backdoors from Poisoned Human Feedback \cite{Rando2024}
-\end{itemize}
+\par Dataset for pretraining LLM model is collected from the web and it is not possible to control all sources of data.  This makes it vulnerable to poisoning attacks, which can be done by buying URL/domains (split-view poisoning) or changing Wiki right before spanshot for example (frontruning poisoning) \cite{Goldblum2021,Liu2024}. Fine-tuning dataset is more controlled and usually verified by human, so it is harder to poison it, but it is still possible via RLHF human comments \cite{Wang2024}. Also, poisoning via RAG needs no access to model and can be done by anyone \cite{Chen2024, Liu2024}. 
+\par One of main principles - the bigger the model is, the more automatically collected data it has. This makes it more vulnerable to poisoning attacks, since it is harder to control all sources of data \cite{Goldblum2021}. 
+% \\\textbf{Citations:}
+% \begin{itemize}
+%     \item Poisoning Web-Scale Training Datasets is Practical: \cite{Carlini2024}
+%     \item Poisoning LLMs Requires a Near-constant Number of Poison Samples: \cite{Souly2025} 
+%     \item Data Security for LLM: \cite{Goldblum2021}
+%     \item AgentPoison: \cite{Chen2024}
+%     \item PRLHFPoison: Reward Poisoning Attack for Reinforcement Learning with Human Feedback in Large Language Models \cite{Wang2024}
+%     \item Universal Jailbreak Backdoors from Poisoned Human Feedback \cite{Rando2024}
+%     \item Mitigating Backdoor Threats to Large Language Models: Advancement and Challenges \cite{Liu2024}
+% \end{itemize}
 
-\textbf{Main points:}
-\begin{enumerate}
-    \item Mechanisms of attack
-    \begin{enumerate}
-        \item split-view poisoning (buying URL/domains)
-        \item Frontruning poisoning (changing Wiki right before spanshot for example)
-        \item RLHF human comments
-    \end{enumerate}
-    \item Poisoning on pre-training is easier, than on fine-tuning
-    \item Poisoning via memory/knowlenge space RAG needs no access to model
-    \item Which web-sources are classified as Hiqh-Quality and which sources are most vulnerable to poisoning
+% \textbf{Main points:}
+% \begin{enumerate}
+%     \item Mechanisms of attack
+%     \begin{enumerate}
+%         \item split-view poisoning (buying URL/domains)
+%         \item Frontruning poisoning (changing Wiki right before spanshot for example)
+%         \item RLHF human comments
+%     \end{enumerate}
+%     \item Poisoning on pre-training is easier, than on fine-tuning
+%     \item Poisoning via memory/knowlenge space RAG needs no access to model
+%     \item Which web-sources are classified as Hiqh-Quality and which sources are most vulnerable to poisoning
     
-\end{enumerate}
+% \end{enumerate}
 
 \subsection{Data preprocessing}
 
-\textbf{Citations:}
-\begin{itemize}
-    \item The Data-Quality Illusion: Rethinking Classifier-Based Quality Filtering for LLM Pretraining \cite{Saada2025}
-    \item Poisoning Web-Scale Training Datasets is Practical \cite{Carlini2024}
-    \item Dataset Security for ML \cite{Goldblum2021}
-    \item Poisoning and Backdooring Contrastive Learning \cite{Carlini2022}
-\end{itemize}
+For pre-training dataset, there are some classifiers of quality of texts, which do not guarantee correctness of data \cite{Saada2025}. One of ways to overcome it is to remove everything that has changed since last snapshot (using hash comparison), but it leads to big loss of data \cite{Carlini2024}. For now there is hard to find good method of filtration, which would take into account adversarial scenarios and verify correctness of data \cite{Goldblum2021}.
+% \\\textbf{Citations:}
+% \begin{itemize}
+%     \item The Data-Quality Illusion: Rethinking Classifier-Based Quality Filtering for LLM Pretraining \cite{Saada2025}
+%     \item Poisoning Web-Scale Training Datasets is Practical \cite{Carlini2024}
+%     \item Dataset Security for ML \cite{Goldblum2021}
+%     \item Poisoning and Backdooring Contrastive Learning \cite{Carlini2022}
+% \end{itemize}
 
-\textbf{Main points:}
-\begin{itemize}
-    \item There exists classsifiers of quality of texts, which do not guarantee correctness of data
-    \item Hash comparison is not used due to big loss of data (almost 1/3 of data)
-    \item Basic filtering methods do not take adversarial scenarios into account and do not verify correctness of data
-\end{itemize}
+% \textbf{Main points:}
+% \begin{itemize}
+%     \item There exists classsifiers of quality of texts, which do not guarantee correctness of data
+%     \item Hash comparison is not used due to big loss of data (almost 1/3 of data)
+%     \item Basic filtering methods do not take adversarial scenarios into account and do not verify correctness of data
+% \end{itemize}
 
 \subsection{Model poisoning}
 
